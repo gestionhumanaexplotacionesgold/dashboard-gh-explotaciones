@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión Humana — Explotaciones Gold S.A.S.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#B8912A;--goldl:#D4A93C;--goldp:#F5EDD3;
+  --dark:#1A1610;--char:#2C2415;--slate:#3D3626;--mid:#6B5D3F;--warm:#8C7D65;
+  --ofw:#FAF7F0;--white:#fff;
+  --red:#C0392B;--redp:#FDECEA;--green:#1E7A4F;--grnp:#E8F5EE;--blue:#1A5276;--blup:#EAF1F8;
+  --sh:0 4px 24px rgba(26,22,16,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--ofw);color:var(--dark)}
+
+.hdr{background:linear-gradient(135deg,var(--char),var(--dark));padding:32px 40px 26px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:0;right:0;width:400px;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(184,145,42,.2),transparent 70%)}
+.hdr-top{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:relative}
+.hdr-icon{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--goldl));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--dark)}
+.hdr-co h1{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ofw)}
+.hdr-co p{font-size:12px;color:var(--warm);margin-top:2px}
+.hdr h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--ofw);position:relative}
+.hdr h2 span{color:var(--goldl)}
+.hdr-meta{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
+.hm{font-size:12px;color:var(--warm)}.hm strong{color:var(--goldp);margin-left:3px}
+.ptabs{display:flex;gap:7px;margin-top:22px;flex-wrap:wrap;position:relative}
+.pt{padding:7px 18px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;border:1.5px solid rgba(184,145,42,.35);color:var(--warm);background:rgba(255,255,255,.04);transition:all .2s}
+.pt:hover{border-color:var(--goldl);color:var(--goldp)}
+.pt.on{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:700}
+
+.nav{background:var(--white);border-bottom:2px solid #EDE8DF;padding:0 40px;display:flex;gap:2px;overflow-x:auto;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(26,22,16,.06)}
+.nt{padding:14px 16px;font-size:13px;font-weight:500;cursor:pointer;color:var(--warm);border-bottom:3px solid transparent;white-space:nowrap;transition:all .18s;margin-bottom:-2px}
+.nt:hover{color:var(--gold)}.nt.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:700}
+
+.main{padding:32px 40px;max-width:1400px;margin:0 auto}
+.sec{display:none}.sec.on{display:block}
+
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px}
+.kc{background:var(--white);border-radius:14px;padding:20px 16px;box-shadow:var(--sh);border:1.5px solid #EDE8DF;position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:14px 14px 0 0}
+.kc.g::before{background:var(--gold)}.kc.gr::before{background:var(--green)}.kc.r::before{background:var(--red)}.kc.b::before{background:var(--blue)}
+.kl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--warm);margin-bottom:8px}
+.kv{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--dark);line-height:1}
+.ks{font-size:11px;color:var(--warm);margin-top:4px}
+.kd{display:inline-flex;align-items:center;gap:3px;margin-top:7px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.kd.u{background:var(--grnp);color:var(--green)}.kd.d{background:var(--redp);color:var(--red)}
+
+.def{background:var(--goldp);border-left:4px solid var(--gold);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--slate);line-height:1.7}
+.def strong{color:#8B6914;font-weight:700}
+
+/* ── CHART CARD ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:28px}
+.cc{background:var(--white);border-radius:14px;padding:22px 20px 18px;box-shadow:var(--sh);border:1.5px solid #EDE8DF}
+.ct{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mid);margin-bottom:6px}
+.cex{font-size:12px;color:var(--warm);line-height:1.55;margin-bottom:14px;padding:8px 10px;background:#F8F4EC;border-radius:6px;border-left:3px solid var(--goldl)}
+
+/* ── SVG CHARTS ── */
+.svg-wrap{width:100%;overflow:visible}
+.bar-lbl{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;fill:#3D3626;text-anchor:middle}
+.bar-lbl.wh{fill:#fff}
+.line-lbl{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;fill:#3D3626;text-anchor:middle}
+.axis-lbl{font-family:'DM Sans',sans-serif;font-size:10px;fill:#8C7D65;text-anchor:middle}
+.axis-lbl-y{font-family:'DM Sans',sans-serif;font-size:10px;fill:#8C7D65;text-anchor:end}
+.grid-line{stroke:#e8e4dc;stroke-width:1}
+.legend-dot{r:6}
+.legend-txt{font-family:'DM Sans',sans-serif;font-size:11px;fill:#6B5D3F}
+
+/* ── ALERTS ── */
+.al{border-radius:10px;padding:13px 16px;margin-bottom:11px;display:flex;gap:11px;align-items:flex-start}
+.ar{background:var(--redp);border-left:4px solid var(--red)}
+.ag{background:var(--grnp);border-left:4px solid var(--green)}
+.ay{background:#FEF9E7;border-left:4px solid #D4AC0D}
+.ai{font-size:17px;flex-shrink:0;margin-top:1px}
+.at{font-size:13px;color:var(--slate);line-height:1.6}
+.at strong{font-weight:700}
+
+.ib{background:linear-gradient(135deg,#FBF5E8,#FFF9EE);border:1.5px solid #DFC879;border-radius:14px;padding:20px 24px;margin-bottom:24px}
+.ib h3{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px}
+.il{list-style:none}
+.il li{font-size:13px;color:var(--slate);padding:3px 0 3px 15px;position:relative;line-height:1.65}
+.il li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:11px;top:5px}
+
+.sh{margin-bottom:22px}
+.sh h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--dark)}
+.sh p{font-size:13px;color:var(--warm);margin-top:5px}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+
+.tc{background:var(--white);border-radius:14px;padding:22px;box-shadow:var(--sh);border:1.5px solid #EDE8DF;margin-bottom:20px}
+.tt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mid);margin-bottom:4px}
+.tex{font-size:12px;color:var(--warm);margin-bottom:13px;padding:6px 10px;background:#F8F4EC;border-radius:5px;border-left:3px solid var(--goldl)}
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:2px solid var(--goldp)}
+th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--warm);padding:8px 11px;text-align:left}
+td{font-size:13px;padding:9px 11px;border-bottom:1px solid #F0EDE6;color:var(--slate)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(245,237,211,.4)}
+.bd{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.bg{background:var(--grnp);color:var(--green)}.br{background:var(--redp);color:var(--red)}.by{background:#FEF9E7;color:#B7950B}.bb{background:var(--blup);color:var(--blue)}
+
+footer{background:var(--char);color:var(--warm);text-align:center;padding:18px;font-size:12px}
+footer span{color:var(--goldl)}
+@media(max-width:800px){.twocol{grid-template-columns:1fr}.main{padding:18px 14px}.hdr{padding:24px 16px}.nav{padding:0 10px}.kv{font-size:26px}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-icon">EG</div>
+    <div class="hdr-co">
+      <h1>Explotaciones Gold S.A.S.</h1>
+      <p>Centros: Explotaciones (OF + Campo Alegre) · Carla Desarrollo</p>
+    </div>
+  </div>
+  <h2>Informe Ejecutivo <span>Gestión Humana</span></h2>
+  <div class="hdr-meta">
+    <div class="hm">Período:<strong>Enero — Mayo 2026</strong></div>
+    <div class="hm">Código:<strong>GH-INF-001 · v5</strong></div>
+    <div class="hm">Generado:<strong id="gdate"></strong></div>
+  </div>
+  <div class="ptabs">
+    <div class="pt on"  onclick="selM(0,this)">Enero 2026</div>
+    <div class="pt"     onclick="selM(1,this)">Febrero 2026</div>
+    <div class="pt"     onclick="selM(2,this)">Marzo 2026</div>
+    <div class="pt"     onclick="selM(3,this)">Abril 2026</div>
+    <div class="pt"     onclick="selM(4,this)">Mayo 2026</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nt on" onclick="showS('resumen',this)">Resumen Ejecutivo</div>
+  <div class="nt"    onclick="showS('headcount',this)">Headcount</div>
+  <div class="nt"    onclick="showS('nomina',this)">Nómina</div>
+  <div class="nt"    onclick="showS('disciplina',this)">Disciplina</div>
+  <div class="nt"    onclick="showS('bienestar',this)">Bienestar</div>
+  <div class="nt"    onclick="showS('atenciones',this)">Atenciones</div>
+</div>
+
+<div class="main">
+
+<!-- ══ RESUMEN ══ -->
+<div id="resumen" class="sec on">
+  <div class="sh"><h3 id="tR">Resumen Ejecutivo · Enero 2026</h3><p>Vista consolidada de indicadores clave para la toma de decisiones directivas.</p></div>
+  <div id="alerts"></div>
+  <div class="kg" id="kpis"></div>
+  <div class="ib" id="insight"></div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Rotación vs Retención Mensual</div>
+      <div class="cex">📌 <strong>Barras rojas = Rotación</strong> (% de empleados que salieron, meta ≤3%). <strong>Línea verde = Retención</strong> (% que permaneció, meta ≥90%). Los valores están marcados sobre cada barra y punto.</div>
+      <svg id="svgRotRet" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Evolución Headcount — Trabajadores Activos</div>
+      <div class="cex">📌 Total de trabajadores laborales activos al cierre de cada mes. La <strong>línea dorada</strong> muestra si la planta crece o se contrae. Mayo es el pico con 400 trabajadores.</div>
+      <svg id="svgHC" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+  </div>
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Ingresos vs Retiros de Personal</div>
+      <div class="cex">📌 <strong>Verde = ingresos</strong> (nuevas contrataciones). <strong>Rojo = retiros</strong> (salidas). Cuando retiros superan ingresos la empresa pierde plantilla. Enero y Abril tuvieron saldo negativo.</div>
+      <svg id="svgIR" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Tendencia Renuncias Voluntarias</div>
+      <div class="cex">📌 Número de renuncias que el trabajador decide voluntariamente cada mes. Una tendencia alta señala problemas de clima laboral o competitividad salarial. Enero tuvo el pico con 29 renuncias.</div>
+      <svg id="svgRen" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HEADCOUNT ══ -->
+<div id="headcount" class="sec">
+  <div class="sh"><h3 id="tH">Headcount · Enero 2026</h3><p>Composición de la planta, movimientos y análisis de causas de salida.</p></div>
+  <div class="def"><strong>¿Qué es el Headcount?</strong> Es el conteo total de personas vinculadas activamente al cierre del mes. La fórmula de rotación es: <strong>Retiros ÷ Promedio empleados × 100</strong>. Un seguimiento mensual permite anticipar escasez operativa o sobredimensionamiento.</div>
+  <div class="kg" id="kpisHC"></div>
+  <div class="twocol">
+    <div class="cc">
+      <div class="ct">Distribución por Género — Personal Laboral</div>
+      <div class="cex">📌 Composición de género del personal laboral activo. Los porcentajes están marcados en cada segmento.</div>
+      <svg id="svgGen" class="svg-wrap" viewBox="0 0 300 220"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Motivos de Renuncia Voluntaria</div>
+      <div class="cex">📌 Causas declaradas en entrevista de egreso. El número encima de cada barra indica cuántas renuncias tuvo ese motivo.</div>
+      <svg id="svgMotivos" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+  </div>
+  <div class="tc">
+    <div class="tt">Movimientos de Personal por Centro</div>
+    <div class="tex">📌 Desglose Explotaciones vs Carla al cierre del mes seleccionado.</div>
+    <table><thead><tr><th>Indicador</th><th>Explotaciones</th><th>Carla</th><th>Total</th><th>Estado</th></tr></thead><tbody id="tblHC"></tbody></table>
+  </div>
+</div>
+
+<!-- ══ NÓMINA ══ -->
+<div id="nomina" class="sec">
+  <div class="sh"><h3 id="tN">Nómina · Enero 2026</h3><p>Nóminas SMLV y NC generadas, pagos por categoría y comparativo por centro.</p></div>
+  <div class="def"><strong>¿Cómo se estructura la nómina?</strong> Se generan 24 nóminas mensuales: 18 Explotaciones + 6 Carla. Tipo <strong>SMLV</strong> = salario mínimo (trabajadores regulares). Tipo <strong>NC</strong> = complementaria (destajo y producción mineral). El valor <em>generado</em> es el devengado bruto; el <em>cancelado</em> es el neto pagado después de descuentos de ley.</div>
+  <div class="kg" id="kpisNom"></div>
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Nómina Total SMLV por Mes — Explotaciones vs Carla ($ Millones)</div>
+      <div class="cex">📌 Costo de nómina por centro. El valor en millones está marcado sobre cada barra. Marzo y Abril muestran caída en Carla respecto a los primeros meses.</div>
+      <svg id="svgNomMes" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Participación % por Centro — Mes Seleccionado</div>
+      <div class="cex">📌 Peso relativo de cada centro en la masa salarial total. El porcentaje está marcado dentro de cada segmento de la dona.</div>
+      <svg id="svgNomPie" class="svg-wrap" viewBox="0 0 300 220"></svg>
+    </div>
+  </div>
+  <div class="tc">
+    <div class="tt">Desglose Nómina SMLV por Categoría</div>
+    <div class="tex">📌 Comparativo generado vs cancelado. La columna % Ejecutado indica qué porcentaje del devengado fue efectivamente pagado.</div>
+    <table><thead><tr><th>Categoría</th><th>Generado</th><th>Cancelado</th><th>Descuentos</th><th>% Ejecutado</th></tr></thead><tbody id="tblNom"></tbody></table>
+  </div>
+</div>
+
+<!-- ══ DISCIPLINA ══ -->
+<div id="disciplina" class="sec">
+  <div class="sh"><h3 id="tD">Procesos Disciplinarios · Enero 2026</h3><p>Reportes, citaciones, audiencias, resoluciones y terminaciones de contrato.</p></div>
+  <div class="def"><strong>Flujo disciplinario:</strong> <strong>Reporte</strong> (falta) → <strong>Citación</strong> (convocatoria) → <strong>Audiencia</strong> (descargos) → <strong>Resolución</strong> (decisión). Causas frecuentes: ausentismo (ASP), abandono de puesto, sustancias psicoactivas, no acatar instrucciones. Un alto número de reportes sin resoluciones indica casos represados con riesgo legal.</div>
+  <div class="kg" id="kpisDisc"></div>
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Reportes vs Resoluciones — Evolución Mensual</div>
+      <div class="cex">📌 <strong>Barras rojas = reportes</strong> iniciados. <strong>Línea verde = resoluciones</strong> emitidas. Cuando la línea está muy por debajo hay casos represados. Los números están marcados en cada barra y punto.</div>
+      <svg id="svgDisc" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Tipos de Terminación de Contrato — Mes Seleccionado</div>
+      <div class="cex">📌 Clasificación de las liquidaciones por causa. La renuncia voluntaria siempre domina. Los porcentajes están marcados en cada segmento.</div>
+      <svg id="svgLC" class="svg-wrap" viewBox="0 0 300 220"></svg>
+    </div>
+  </div>
+  <div class="tc">
+    <div class="tt">Detalle Procesos Disciplinarios</div>
+    <div class="tex">📌 Comparativo Explotaciones vs Carla. La última fila muestra los casos aún pendientes de resolución.</div>
+    <table><thead><tr><th>Proceso</th><th>Explotaciones</th><th>Carla</th><th>Total</th></tr></thead><tbody id="tblDisc"></tbody></table>
+  </div>
+</div>
+
+<!-- ══ BIENESTAR ══ -->
+<div id="bienestar" class="sec">
+  <div class="sh"><h3 id="tB">Bienestar & Psicosocial · Enero 2026</h3><p>Actividades ejecutadas, entrevistas psicológicas e inversión del plan de bienestar.</p></div>
+  <div class="def"><strong>¿Por qué importa el bienestar en minería?</strong> El trabajo minero implica alta carga física y riesgo permanente. El bienestar previene el ausentismo y reduce la rotación. Las <strong>entrevistas psicológicas</strong> detectan riesgos antes de que deriven en conflictos o incapacidades. Un pico de entrevistas en meses de alta rotación (Febrero: 53) refleja intervención reactiva ante crisis de personal.</div>
+  <div class="kg" id="kpisBien"></div>
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Actividades de Bienestar Ejecutadas por Mes</div>
+      <div class="cex">📌 Total de actividades del plan mensual. El número está marcado sobre cada barra. El mes activo se resalta en dorado oscuro. Marzo tuvo el máximo con 30 actividades.</div>
+      <svg id="svgBien" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Entrevistas Psicológicas — Tendencia Mensual</div>
+      <div class="cex">📌 Entrevistas realizadas por la gestora psicosocial. El valor está marcado en cada punto de la curva. Febrero registró el pico con 53 entrevistas.</div>
+      <svg id="svgPsico" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+  </div>
+  <div class="tc">
+    <div class="tt">Inversión Plan de Bienestar — Acumulado 2026</div>
+    <div class="tex">📌 Recursos ejecutados en bienestar por centro y mes.</div>
+    <table>
+      <thead><tr><th>Mes</th><th>Explotaciones</th><th>Carla</th><th>Total</th><th>Actividades</th></tr></thead>
+      <tbody>
+        <tr><td>Enero 2026</td><td>$11,496,640</td><td>$461,538</td><td><strong>$11,958,178</strong></td><td>11</td></tr>
+        <tr><td>Febrero 2026</td><td>$11,759,674</td><td>$519,487</td><td><strong>$12,279,161</strong></td><td>26</td></tr>
+        <tr><td>Marzo 2026</td><td>$11,060,244</td><td>$553,520</td><td><strong>$11,613,764</strong></td><td>30</td></tr>
+        <tr><td>Abril 2026</td><td>$10,785,496</td><td>$248,000</td><td><strong>$11,033,496</strong></td><td>19</td></tr>
+        <tr><td>Mayo 2026</td><td>$19,101,902</td><td>$610,700</td><td><strong>$19,712,602</strong></td><td>19</td></tr>
+        <tr style="background:var(--goldp)"><td><strong>TOTAL</strong></td><td><strong>$64,203,956</strong></td><td><strong>$2,393,245</strong></td><td><strong>$66,597,201</strong></td><td><strong>105</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ ATENCIONES ══ -->
+<div id="atenciones" class="sec">
+  <div class="sh"><h3 id="tA">Atenciones por Área · Enero 2026</h3><p>Personas atendidas en instalaciones por área y centro de trabajo.</p></div>
+  <div class="def"><strong>¿Qué mide el tráfico de atenciones?</strong> Personas (trabajadores, proveedores, visitantes) que acuden físicamente a cada área. <strong>Tesorería</strong> concentra el mayor flujo por gestión de pagos de nómina. <strong>G. Humana</strong> atiende contratos, certificaciones y procesos. Útil para proyectar necesidades de personal de atención.</div>
+  <div class="kg" id="kpisAten"></div>
+  <div class="cc" style="margin-bottom:20px">
+    <div class="ct">Personas Atendidas por Área — Mes Seleccionado</div>
+    <div class="cex">📌 Ranking de áreas por volumen en el mes activo. El número encima de cada barra muestra las personas atendidas. Tesorería representa entre el 65–75% del tráfico total mensual.</div>
+    <svg id="svgAten" class="svg-wrap" viewBox="0 0 520 230"></svg>
+  </div>
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Tendencia Total Atenciones por Mes</div>
+      <div class="cex">📌 Evolución del flujo total de personas. El valor está marcado en cada punto de la curva.</div>
+      <svg id="svgAtenT" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+    <div class="cc">
+      <div class="ct">Tesorería vs G. Humana — Comparativo</div>
+      <div class="cex">📌 Las dos áreas con mayor demanda. Tesorería estable (~840–930). G. Humana más variable por ciclos de contratación (pico Mayo: 426).</div>
+      <svg id="svgAtenC" class="svg-wrap" viewBox="0 0 420 230"></svg>
+    </div>
+  </div>
+  <div class="tc">
+    <div class="tt">Detalle Atenciones por Área y Centro</div>
+    <div class="tex">📌 Carla siempre tiene menor tráfico por acceso restringido (autorización Aris Mining).</div>
+    <table><thead><tr><th>Área</th><th>Explotaciones</th><th>Carla</th><th>Total</th><th>% del Tráfico</th></tr></thead><tbody id="tblAten"></tbody></table>
+  </div>
+</div>
+
+</div>
+<footer>Datos reales de <span>Gestión Humana — Explotaciones Gold S.A.S.</span> &nbsp;·&nbsp; GH-INF-001 v5 &nbsp;·&nbsp; <span>Enero–Mayo 2026</span></footer>
+
+<script>
+document.getElementById('gdate').textContent = new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
+
+// ══════════════════════════════════
+// DATA
+// ══════════════════════════════════
+const M = ['Enero','Feb','Marzo','Abril','Mayo'];
+const D = {
+  rot:  [11.1, 5.2,  7.7, 12.0, 4.0],
+  ret:  [91.8, 95.0, 95.0,89.0, 94.0],
+  act:  [338,  358,  398, 381, 400],
+  ini:  [365,  338,  358, 402, 381],
+  expl: [293,  304,  335, 327, 338],
+  carl: [45,   54,   63,  54,  62],
+  ing:  [2,    37,   59,  23,  43],
+  ret2: [39,   18,   29,  47,  25],
+  ren:  [29,   13,   10,  10,  17],
+  nomE: [601.7,622.6,424.4,434.3,674.9],
+  nomC: [110.4,100.6, 23.4, 25.2,138.6],
+  nomT: [712.1,723.2,447.8,459.5,813.5],
+  dRep: [27,   22,   37,  23,  34],
+  dRes: [13,   25,   26,  20,  17],
+  bAct: [11,   26,   30,  19,  19],
+  bPsi: [27,   53,   50,  27,  null],
+  bVal: [11.96,12.28,11.61,11.03,19.71],
+  aTot: [1136,1195,1235,1203,1428],
+  aTes: [871,  827,  841, 882, 924],
+  aGH:  [218,  298,  355, 238, 426],
+  aFun: [16,   24,   12,  28,  26],
+  aFin: [9,    4,    3,   4,   11],
+  aCom: [7,    1,    3,   5,   3],
+  aGer: [9,    22,   12,  12,  5],
+  femL: [81,   87,   91,  91,  101],
+  masL: [257,  271,  307, 290, 299],
+  rnPer:[17,   8,    5,   0,   8],
+  rnSal:[3,    0,    0,   0,   2],
+  rnOp: [4,    2,    4,   0,   4],
+  rnTr: [2,    0,    0,   0,   2],
+  rnAmb:[0,    0,    0,   0,   1],
+  lcRen:[29,   13,   10,  10,  17],
+  lcJus:[4,    2,    4,   0,   6],
+  lcSin:[0,    0,    7,   0,   2],
+  lcDis:[1,    1,    0,   0,   0],
+  lcVen:[0,    1,    1,   0,   0],
+};
+const nomCat=[
+  {n:'Oficina Principal',g:[62.3,62.9,62.8,64.5,72.1],c:[55.9,57.0,56.4,57.8,64.3]},
+  {n:'Clasificada',      g:[28.4,25.9,28.7,28.9,30.7],c:[26.1,24.2,26.8,26.9,27.2]},
+  {n:'Admón Planta',     g:[56.2,55.8,63.3,65.7,64.6],c:[52.1,51.7,58.7,61.0,60.0]},
+  {n:'Planta Operativa', g:[141.3,143.0,142.3,142.7,148.7],c:[131.1,132.4,132.1,133.5,138.5]},
+  {n:'Apique Mina',      g:[102.5,122.1,127.8,135.6,128.2],c:[94.8,113.6,118.7,126.0,118.9]},
+  {n:'PCC / Corteros',   g:[294.4,286.8,339.1,300.0,341.1],c:[273.0,265.8,314.2,280.0,316.2]},
+];
+
+let CUR=0;
+const fmtM = v => '$'+v.toFixed(1)+'M';
+const fmtB = v => v>=1000?'$'+(v/1000).toFixed(1)+'B':'$'+v+'M';
+
+function selM(i,el){CUR=i;document.querySelectorAll('.pt').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderAll();}
+function showS(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');el.classList.add('on');renderAll();}
+
+function delta(cur,prev,inv=false){
+  if(prev===null||prev===undefined||cur===null||cur===undefined)return'';
+  const d=cur-prev,good=inv?d<0:d>0,cls=good?'u':'d',s=d>0?'▲':'▼';
+  return`<span class="kd ${cls}">${s} ${Math.abs(d).toFixed(1)} vs ${M[CUR-1]}</span>`;
+}
+
+// ══════════════════════════════════
+// SVG DRAWING UTILITIES
+// ══════════════════════════════════
+const ns='http://www.w3.org/2000/svg';
+function el(tag,attrs={}){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;}
+function txt(content,attrs={}){const e=el('text',attrs);e.textContent=content;return e;}
+function clr(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+
+// Draw horizontal grid lines + y-axis labels
+function drawGrid(svg, x0, y0, w, h, maxV, steps=5){
+  for(let i=0;i<=steps;i++){
+    const y=y0+h-(i/steps)*h;
+    const v=((i/steps)*maxV).toFixed(maxV<10?1:0);
+    svg.appendChild(el('line',{x1:x0,y1:y,x2:x0+w,y2:y,stroke:'#e8e4dc','stroke-width':'1','stroke-dasharray':i===0?'none':'3,3'}));
+    svg.appendChild(txt(v,{x:x0-6,y:y+4,class:'axis-lbl-y'}));
+  }
+}
+
+// ── BAR CHART ──
+// data: [{values:[...], color:'...', labelColor:'...', label:'...'}]
+function drawBars(svgId, data, months=M, extraLine=null){
+  const svg=document.getElementById(svgId);
+  if(!svg)return;
+  clr(svg);
+  const VB=svg.getAttribute('viewBox').split(' ').map(Number);
+  const W=VB[2],H=VB[3];
+  const pad={l:42,r:12,t:36,b:44};
+  const chartW=W-pad.l-pad.r, chartH=H-pad.t-pad.b;
+  const nGroups=months.length, nSeries=data.length;
+  const groupW=chartW/nGroups;
+  const barW=(groupW*0.7)/nSeries;
+  const barGap=(groupW*0.3)/(nSeries+1);
+
+  // find max
+  let maxV=0;
+  data.forEach(s=>s.values.forEach(v=>{if(v>maxV)maxV=v;}));
+  if(extraLine) extraLine.values.forEach(v=>{if(v>maxV)maxV=v;});
+  maxV=maxV*1.2;
+
+  drawGrid(svg,pad.l,pad.t,chartW,chartH,maxV);
+
+  // x labels
+  months.forEach((m,i)=>{
+    const cx=pad.l+i*groupW+groupW/2;
+    svg.appendChild(txt(m,{x:cx,y:H-pad.b+16,class:'axis-lbl'}));
+  });
+
+  // bars
+  data.forEach((series,si)=>{
+    series.values.forEach((v,i)=>{
+      const bH=(v/maxV)*chartH;
+      const x=pad.l+i*groupW+barGap*(si+1)+barW*si;
+      const y=pad.t+chartH-bH;
+      // support array colors per bar
+      const fillColor=Array.isArray(series.color)?series.color[i]:series.color;
+      svg.appendChild(el('rect',{x,y,width:barW,height:Math.max(bH,1),fill:fillColor,rx:3}));
+      // LABEL above bar - always visible
+      const lbl=series.fmt?series.fmt(v):String(v);
+      const lx=x+barW/2, ly=y-5;
+      const lblW=Math.max(String(lbl).length*7+8,24);
+      const bg=el('rect',{x:lx-lblW/2,y:ly-13,width:lblW,height:14,fill:'rgba(255,255,255,0.95)',rx:2});
+      svg.appendChild(bg);
+      svg.appendChild(txt(lbl,{x:lx,y:ly,class:'bar-lbl',style:`fill:${series.labelColor||'#3D3626'};font-size:10px;font-weight:700`}));
+    });
+  });
+
+  // optional overlay line
+  if(extraLine){
+    const pts=extraLine.values.map((v,i)=>{
+      const cx=pad.l+i*groupW+groupW/2;
+      const cy=pad.t+chartH-(v/maxV)*chartH;
+      return[cx,cy];
+    });
+    // line path
+    let d=pts.map((p,i)=>(i===0?'M':'L')+p[0]+' '+p[1]).join(' ');
+    svg.appendChild(el('path',{d,'stroke':extraLine.color,'stroke-width':'2.5',fill:'none','stroke-linejoin':'round'}));
+    // dots + labels
+    pts.forEach(([cx,cy],i)=>{
+      svg.appendChild(el('circle',{cx,cy,r:5,fill:extraLine.color,stroke:'#fff','stroke-width':'2'}));
+      const lbl=extraLine.fmt?extraLine.fmt(extraLine.values[i]):String(extraLine.values[i]);
+      const bg=el('rect',{x:cx-15,y:cy-25,width:30,height:14,fill:'rgba(255,255,255,0.92)',rx:3});
+      svg.appendChild(bg);
+      svg.appendChild(txt(lbl,{x:cx,y:cy-14,class:'bar-lbl',style:`fill:${extraLine.color};font-size:10px`}));
+    });
+  }
+
+  // legend
+  if(data.length>1||extraLine){
+    let lx=pad.l;
+    const ly=H-6;
+    const items=[...data, extraLine].filter(Boolean);
+    const itemW=chartW/items.length;
+    items.forEach((s,i)=>{
+      const isLine=s===extraLine;
+      const cx2=pad.l+i*itemW+10;
+      if(isLine){
+        svg.appendChild(el('line',{x1:cx2-8,y1:ly,x2:cx2+8,y2:ly,stroke:s.color,'stroke-width':'2.5'}));
+      } else {
+        svg.appendChild(el('rect',{x:cx2-8,y:ly-6,width:14,height:10,fill:s.color,rx:2}));
+      }
+      svg.appendChild(txt(s.label,{x:cx2+10,y:ly+1,class:'legend-txt'}));
+      lx+=itemW;
+    });
+  }
+}
+
+// ── LINE CHART ──
+function drawLine(svgId, series){
+  const svg=document.getElementById(svgId);
+  if(!svg)return;
+  clr(svg);
+  const VB=svg.getAttribute('viewBox').split(' ').map(Number);
+  const W=VB[2],H=VB[3];
+  const pad={l:42,r:12,t:36,b:44};
+  const chartW=W-pad.l-pad.r, chartH=H-pad.t-pad.b;
+  const n=M.length;
+
+  let maxV=0;
+  series.forEach(s=>s.values.forEach(v=>{if(v!==null&&v>maxV)maxV=v;}));
+  maxV=maxV*1.15;
+
+  drawGrid(svg,pad.l,pad.t,chartW,chartH,maxV);
+
+  // x labels
+  M.forEach((m,i)=>{
+    const cx=pad.l+i*(chartW/(n-1));
+    svg.appendChild(txt(m,{x:cx,y:H-pad.b+16,class:'axis-lbl'}));
+  });
+
+  series.forEach(s=>{
+    const pts=s.values.map((v,i)=>{
+      if(v===null||v===undefined)return null;
+      const cx=pad.l+i*(chartW/(n-1));
+      const cy=pad.t+chartH-(v/maxV)*chartH;
+      return[cx,cy];
+    });
+    const validPts=pts.filter(Boolean);
+    // fill area (only across valid points)
+    if(s.fill&&validPts.length>1){
+      const aPath='M'+validPts.map(p=>p[0]+' '+p[1]).join('L')+'L'+validPts[validPts.length-1][0]+' '+(pad.t+chartH)+'L'+validPts[0][0]+' '+(pad.t+chartH)+'Z';
+      svg.appendChild(el('path',{d:aPath,fill:s.fill,opacity:'0.15'}));
+    }
+    // line — breaks across null gaps
+    let d='',started=false;
+    pts.forEach(p=>{
+      if(!p){started=false;return;}
+      d+=(started?'L':'M')+p[0]+' '+p[1]+' ';
+      started=true;
+    });
+    svg.appendChild(el('path',{d,'stroke':s.color,'stroke-width':'2.8',fill:'none','stroke-linejoin':'round','stroke-linecap':'round'}));
+    // dots + LABELS (skip null points, show "N/D" marker instead)
+    pts.forEach((p,i)=>{
+      if(!p){
+        const cx=pad.l+i*(chartW/(n-1));
+        const cy=pad.t+chartH;
+        svg.appendChild(txt('N/D',{x:cx,y:cy-6,class:'axis-lbl',style:'font-style:italic'}));
+        return;
+      }
+      const[cx,cy]=p;
+      svg.appendChild(el('circle',{cx,cy,r:5,fill:s.color,stroke:'#fff','stroke-width':'2'}));
+      const lbl=s.fmt?s.fmt(s.values[i]):String(s.values[i]);
+      const bg=el('rect',{x:cx-16,y:cy-26,width:32,height:15,fill:'rgba(255,255,255,0.93)',rx:3});
+      svg.appendChild(bg);
+      svg.appendChild(txt(lbl,{x:cx,y:cy-15,class:'bar-lbl',style:`fill:${s.labelColor||s.color};font-size:11px;font-weight:700`}));
+    });
+  });
+
+  // legend
+  if(series.length>1){
+    const itemW=chartW/series.length;
+    series.forEach((s,i)=>{
+      const cx=pad.l+i*itemW+10;
+      svg.appendChild(el('line',{x1:cx-8,y1:H-6,x2:cx+8,y2:H-6,stroke:s.color,'stroke-width':'2.5'}));
+      svg.appendChild(txt(s.label,{x:cx+10,y:H-5,class:'legend-txt'}));
+    });
+  }
+}
+
+// ── DONUT CHART ──
+function drawDonut(svgId, segments){
+  const svg=document.getElementById(svgId);
+  if(!svg)return;
+  clr(svg);
+  const VB=svg.getAttribute('viewBox').split(' ').map(Number);
+  const W=VB[2],H=VB[3];
+  const cx=W/2, cy=H/2-14, R=72, r=40;
+  const total=segments.reduce((a,b)=>a+b.v,0);
+  let angle=-Math.PI/2;
+
+  segments.forEach(s=>{
+    if(!s.v)return;
+    const sweep=(s.v/total)*Math.PI*2;
+    const x1=cx+R*Math.cos(angle), y1=cy+R*Math.sin(angle);
+    const x2=cx+R*Math.cos(angle+sweep), y2=cy+R*Math.sin(angle+sweep);
+    const xi1=cx+r*Math.cos(angle), yi1=cy+r*Math.sin(angle);
+    const xi2=cx+r*Math.cos(angle+sweep), yi2=cy+r*Math.sin(angle+sweep);
+    const lg=sweep>Math.PI?1:0;
+    const d=`M${x1},${y1} A${R},${R} 0 ${lg},1 ${x2},${y2} L${xi2},${yi2} A${r},${r} 0 ${lg},0 ${xi1},${yi1} Z`;
+    svg.appendChild(el('path',{d,fill:s.color}));
+    // LABEL in segment center
+    if((s.v/total)>0.04){
+      const mid=angle+sweep/2;
+      const lx=cx+(R+r)/2*Math.cos(mid);
+      const ly=cy+(R+r)/2*Math.sin(mid);
+      const pctTxt=((s.v/total)*100).toFixed(0)+'%';
+      svg.appendChild(txt(pctTxt,{x:lx,y:ly+4,class:'bar-lbl wh',style:'font-size:11px;font-weight:700'}));
+    }
+    angle+=sweep;
+  });
+
+  // legend below
+  const perRow=Math.ceil(segments.filter(s=>s.v>0).length/2);
+  segments.filter(s=>s.v>0).forEach((s,i)=>{
+    const row=Math.floor(i/perRow), col=i%perRow;
+    const lx=10+col*(W/perRow);
+    const ly=cy+R+18+row*18;
+    svg.appendChild(el('rect',{x:lx,y:ly-8,width:10,height:10,fill:s.color,rx:2}));
+    const labelTxt=`${s.label} (${s.v})`;
+    svg.appendChild(txt(labelTxt,{x:lx+14,y:ly,class:'legend-txt',style:'font-size:10px'}));
+  });
+}
+
+// ══════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════
+function renderAll(){
+  const m=CUR,prev=m>0?m-1:null;
+  const lbl=M[m]+' 2026';
+  ['tR','tH','tN','tD','tB','tA'].forEach((id,i)=>{
+    const t=['Resumen Ejecutivo','Headcount','Nómina','Procesos Disciplinarios','Bienestar & Psicosocial','Atenciones por Área'];
+    const e=document.getElementById(id);if(e)e.textContent=t[i]+' · '+lbl;
+  });
+  renderKPIs(m,prev); renderAlerts(m); renderInsight(m);
+  renderResumen(m);
+  renderHC(m,prev);
+  renderNomina(m,prev);
+  renderDisc(m,prev);
+  renderBienestar(m,prev);
+  renderAtenciones(m,prev);
+}
+
+function renderKPIs(m,prev){
+  document.getElementById('kpis').innerHTML=`
+    <div class="kc g"><div class="kl">Trabajadores Activos</div><div class="kv">${D.act[m]}</div><div class="ks">Expl: ${D.expl[m]} · Carla: ${D.carl[m]}</div>${prev!==null?delta(D.act[m],D.act[prev]):''}</div>
+    <div class="kc gr"><div class="kl">Retención de Personal</div><div class="kv">${D.ret[m]}%</div><div class="ks">Meta ≥ 90%</div>${prev!==null?`<span class="kd ${D.ret[m]>=D.ret[prev]?'u':'d'}">${D.ret[m]>=D.ret[prev]?'▲':'▼'} ${Math.abs(D.ret[m]-D.ret[prev]).toFixed(1)} pp</span>`:''}</div>
+    <div class="kc r"><div class="kl">Rotación de Personal</div><div class="kv">${D.rot[m]}%</div><div class="ks">Meta ≤ 3%</div>${prev!==null?`<span class="kd ${D.rot[m]<=D.rot[prev]?'u':'d'}">${D.rot[m]>D.rot[prev]?'▲':'▼'} ${Math.abs(D.rot[m]-D.rot[prev]).toFixed(1)} pp</span>`:''}</div>
+    <div class="kc b"><div class="kl">Renuncias Voluntarias</div><div class="kv">${D.ren[m]}</div><div class="ks">Retiros: ${D.ret2[m]} · Ingresos: ${D.ing[m]}</div>${prev!==null?delta(D.ren[m],D.ren[prev],true):''}</div>
+    <div class="kc g"><div class="kl">Nómina SMLV</div><div class="kv">$${D.nomT[m]}M</div><div class="ks">Expl + Carla combinado</div></div>
+    <div class="kc gr"><div class="kl">Actividades Bienestar</div><div class="kv">${D.bAct[m]}</div><div class="ks">Inversión: $${D.bVal[m]}M</div>${prev!==null?delta(D.bAct[m],D.bAct[prev]):''}</div>`;
+}
+function renderAlerts(m){
+  const a=[];
+  if(D.rot[m]>10)     a.push({t:'ar',i:'🚨',tx:`<strong>Rotación crítica: ${D.rot[m]}%</strong> — supera el umbral 10%. Plan de acción urgente.`});
+  else if(D.rot[m]>3) a.push({t:'ay',i:'⚠️',tx:`<strong>Rotación elevada: ${D.rot[m]}%</strong> — sobre meta ≤3%. Revisar causas de salida.`});
+  else                a.push({t:'ag',i:'✅',tx:`<strong>Rotación ${D.rot[m]}%</strong> — dentro del rango aceptable (meta ≤3%).`});
+  if(D.ret[m]<90)     a.push({t:'ar',i:'📉',tx:`<strong>Retención ${D.ret[m]}%</strong> — bajo meta ≥90%. Activar protocolo de retención.`});
+  else                a.push({t:'ag',i:'✅',tx:`<strong>Retención ${D.ret[m]}%</strong> — cumple la meta ≥90%.`});
+  const n=D.ing[m]-D.ret2[m];
+  if(n<0) a.push({t:'ay',i:'📋',tx:`<strong>Saldo neto: ${n} personas</strong> — retiros (${D.ret2[m]}) superaron ingresos (${D.ing[m]}) este mes.`});
+  document.getElementById('alerts').innerHTML=a.map(x=>`<div class="al ${x.t}"><span class="ai">${x.i}</span><div class="at">${x.tx}</div></div>`).join('');
+}
+function renderInsight(m){
+  const n=D.ing[m]-D.ret2[m];
+  document.getElementById('insight').innerHTML=`
+    <h3>✦ Síntesis Ejecutiva — ${M[m]} 2026</h3>
+    <ul class="il">
+      <li>Plantilla ${n>=0?'creció +'+n:' redujo '+n} personas neto (${D.ing[m]} ingresos · ${D.ret2[m]} retiros). Headcount final: <strong>${D.act[m]} trabajadores</strong>.</li>
+      <li>Rotación <strong>${D.rot[m]}%</strong>${m>0?' vs '+D.rot[m-1]+'% en '+M[m-1]:''} — fórmula: retiros ÷ promedio empleados × 100. Meta ≤3%.</li>
+      <li>Retención <strong>${D.ret[m]}%</strong> — ${D.ret[m]>=90?'✓ cumple meta ≥90%.':'✗ no alcanza meta ≥90%.'}</li>
+      <li>Nómina SMLV total: <strong>$${D.nomT[m]}M</strong> (Expl $${D.nomE[m]}M · Carla $${D.nomC[m]}M).</li>
+      <li><strong>${D.ren[m]} renuncias voluntarias</strong>. Ver motivos en pestaña Headcount.</li>
+      <li><strong>${D.bAct[m]} actividades bienestar</strong> · <strong>${D.bPsi[m]!==null?D.bPsi[m]+' entrevistas psicológicas':'entrevistas psicológicas no reportadas este mes'}</strong> · Inversión $${D.bVal[m]}M.</li>
+      <li><strong>${D.dRep[m]} reportes disciplinarios</strong> → ${D.dRes[m]} resoluciones. ${D.dRep[m]-D.dRes[m]>0?`<strong style="color:var(--red)">${D.dRep[m]-D.dRes[m]} casos pendientes</strong>.`:'Sin represamiento.'}</li>
+    </ul>`;
+}
+
+function renderResumen(m){
+  drawBars('svgRotRet',
+    [{values:D.rot,color:'rgba(192,57,43,0.82)',label:'Rotación (%)',labelColor:'#C0392B',fmt:v=>v+'%'}],
+    M,
+    {values:D.ret,color:'#1E7A4F',label:'Retención (%)',fmt:v=>v+'%'}
+  );
+  drawLine('svgHC',[{values:D.act,color:'#B8912A',fill:'#B8912A',label:'Trabajadores Activos',labelColor:'#8B6914'}]);
+  drawBars('svgIR',
+    [{values:D.ing,color:'rgba(30,122,79,0.82)',label:'Ingresos',labelColor:'#1E7A4F'},
+     {values:D.ret2,color:'rgba(192,57,43,0.82)',label:'Retiros',labelColor:'#C0392B'}]
+  );
+  drawLine('svgRen',[{values:D.ren,color:'#C0392B',fill:'#C0392B',label:'Renuncias Voluntarias',labelColor:'#C0392B'}]);
+}
+
+function renderHC(m,prev){
+  document.getElementById('kpisHC').innerHTML=`
+    <div class="kc g"><div class="kl">Activos</div><div class="kv">${D.act[m]}</div><div class="ks">Expl: ${D.expl[m]} · Carla: ${D.carl[m]}</div></div>
+    <div class="kc b"><div class="kl">Ingresos</div><div class="kv">${D.ing[m]}</div><div class="ks">Nuevas vinculaciones</div>${prev!==null?delta(D.ing[m],D.ing[prev]):''}</div>
+    <div class="kc r"><div class="kl">Retiros</div><div class="kv">${D.ret2[m]}</div><div class="ks">Desvinculaciones</div>${prev!==null?delta(D.ret2[m],D.ret2[prev],true):''}</div>
+    <div class="kc ${D.ing[m]-D.ret2[m]>=0?'gr':'r'}"><div class="kl">Saldo Neto</div><div class="kv">${D.ing[m]-D.ret2[m]>0?'+':''}${D.ing[m]-D.ret2[m]}</div><div class="ks">Ingresos menos retiros</div></div>`;
+
+  drawDonut('svgGen',[
+    {v:D.masL[m],color:'rgba(26,82,118,0.85)',label:'Masculino'},
+    {v:D.femL[m],color:'rgba(184,145,42,0.85)',label:'Femenino'}
+  ]);
+  drawBars('svgMotivos',
+    [{values:[D.rnPer[m],D.rnSal[m],D.rnOp[m],D.rnTr[m],D.rnAmb[m]],
+      color:'rgba(184,145,42,0.82)',label:'Renuncias',labelColor:'#8B6914'}],
+    ['Pers./Salud','Sal. Insatisf.','Mejor Oport.','Trato Jefe','Amb. Laboral']
+  );
+
+  const aS=[4,4,4,8,9],aP=[11,10,7,8,7],ind=[28,26,27,27,27];
+  document.getElementById('tblHC').innerHTML=`
+    <tr><td>Personal inicio de mes</td><td colspan="2" style="text-align:center">—</td><td>${D.ini[m]}</td><td><span class="bd bb">Referencia</span></td></tr>
+    <tr><td>Personal final de mes</td><td>${D.expl[m]}</td><td>${D.carl[m]}</td><td><strong>${D.act[m]}</strong></td><td><span class="bd bg">Activos</span></td></tr>
+    <tr><td>Ingresos laborales</td><td>${[2,29,47,18,30][m]}</td><td>${[0,8,12,5,13][m]}</td><td><strong>${D.ing[m]}</strong></td><td><span class="bd bg">Nuevos</span></td></tr>
+    <tr><td>Retiros trabajadores</td><td>${[32,17,26,36,21][m]}</td><td>${[7,1,3,11,4][m]}</td><td><strong>${D.ret2[m]}</strong></td><td><span class="bd br">Salidas</span></td></tr>
+    <tr><td>Renuncias voluntarias</td><td colspan="2" style="text-align:center">—</td><td><strong>${D.ren[m]}</strong></td><td><span class="bd by">Voluntario</span></td></tr>
+    <tr><td>Aprendices SENA Lectiva</td><td>${[4,4,4,8,9][m]}</td><td>0</td><td>${aS[m]}</td><td><span class="bd bb">SENA</span></td></tr>
+    <tr><td>Aprendices SENA Práctica</td><td>${[11,10,7,8,7][m]}</td><td>0</td><td>${aP[m]}</td><td><span class="bd bb">SENA</span></td></tr>
+    <tr><td>Trabajadores independientes</td><td>${[25,23,24,24,24][m]}</td><td>3</td><td>${ind[m]}</td><td><span class="bd by">Prest. Servicios</span></td></tr>
+    <tr><td>Personal femenino</td><td colspan="2">—</td><td>${D.femL[m]}</td><td><span class="bd bb">${((D.femL[m]/(D.femL[m]+D.masL[m]))*100).toFixed(0)}% plantilla</span></td></tr>
+    <tr><td>Personal masculino</td><td colspan="2">—</td><td>${D.masL[m]}</td><td><span class="bd bb">${((D.masL[m]/(D.femL[m]+D.masL[m]))*100).toFixed(0)}% plantilla</span></td></tr>`;
+}
+
+function renderNomina(m,prev){
+  document.getElementById('kpisNom').innerHTML=`
+    <div class="kc g"><div class="kl">Total SMLV</div><div class="kv">$${D.nomT[m]}M</div><div class="ks">24 nóminas/mes</div></div>
+    <div class="kc b"><div class="kl">Explotaciones</div><div class="kv">$${D.nomE[m]}M</div><div class="ks">${((D.nomE[m]/D.nomT[m])*100).toFixed(0)}% del total</div></div>
+    <div class="kc gr"><div class="kl">Carla</div><div class="kv">$${D.nomC[m]}M</div><div class="ks">${((D.nomC[m]/D.nomT[m])*100).toFixed(0)}% del total</div></div>
+    <div class="kc r"><div class="kl">Nóminas generadas</div><div class="kv">24</div><div class="ks">18 Expl + 6 Carla</div></div>`;
+
+  drawBars('svgNomMes',
+    [{values:D.nomE,color:'rgba(184,145,42,0.85)',label:'Explotaciones ($M)',labelColor:'#8B6914',fmt:v=>'$'+v+'M'},
+     {values:D.nomC,color:'rgba(26,82,118,0.82)',label:'Carla ($M)',labelColor:'#1A5276',fmt:v=>'$'+v+'M'}]
+  );
+  drawDonut('svgNomPie',[
+    {v:Math.round(D.nomE[m]),color:'rgba(184,145,42,0.88)',label:'Explotaciones'},
+    {v:Math.round(D.nomC[m]),color:'rgba(26,82,118,0.82)',label:'Carla'}
+  ]);
+
+  document.getElementById('tblNom').innerHTML=nomCat.map(c=>{
+    const g=c.g[m],ca=c.c[m],diff=(g-ca).toFixed(1),p=((ca/g)*100).toFixed(1);
+    return`<tr><td>${c.n}</td><td>$${g}M</td><td>$${ca}M</td><td style="color:var(--red)">-$${diff}M</td><td><strong style="color:${parseFloat(p)>=90?'var(--green)':'var(--red)'}">${p}%</strong></td></tr>`;
+  }).join('');
+}
+
+function renderDisc(m,prev){
+  const pend=D.dRep[m]-D.dRes[m];
+  document.getElementById('kpisDisc').innerHTML=`
+    <div class="kc r"><div class="kl">Reportes</div><div class="kv">${D.dRep[m]}</div><div class="ks">Faltas formalizadas</div>${prev!==null?delta(D.dRep[m],D.dRep[prev],true):''}</div>
+    <div class="kc gr"><div class="kl">Resoluciones</div><div class="kv">${D.dRes[m]}</div><div class="ks">Casos resueltos</div>${prev!==null?delta(D.dRes[m],D.dRes[prev]):''}</div>
+    <div class="kc ${pend>5?'r':'gr'}"><div class="kl">Casos Pendientes</div><div class="kv">${pend}</div><div class="ks">Sin resolución aún</div></div>
+    <div class="kc b"><div class="kl">Renuncias</div><div class="kv">${D.lcRen[m]}</div><div class="ks">Principal causa LC</div></div>`;
+
+  drawBars('svgDisc',
+    [{values:D.dRep,color:'rgba(192,57,43,0.82)',label:'Reportes',labelColor:'#C0392B'}],
+    M,
+    {values:D.dRes,color:'#1E7A4F',label:'Resoluciones'}
+  );
+  drawDonut('svgLC',[
+    {v:D.lcRen[m],color:'rgba(184,145,42,0.88)',label:'Renuncia Voluntaria'},
+    {v:D.lcJus[m],color:'rgba(192,57,43,0.82)',label:'Justa Causa'},
+    {v:D.lcSin[m],color:'rgba(26,82,118,0.82)',label:'Sin Justa Causa'},
+    {v:D.lcDis[m],color:'rgba(30,122,79,0.82)',label:'Proc. Disciplinario'},
+    {v:D.lcVen[m],color:'rgba(100,80,50,0.75)',label:'Venc. Contrato'}
+  ]);
+
+  document.getElementById('tblDisc').innerHTML=`
+    <tr><td>Reportes disciplinarios</td><td>${[25,18,32,17,30][m]}</td><td>${[2,4,5,6,4][m]}</td><td><strong>${D.dRep[m]}</strong></td></tr>
+    <tr><td>Citaciones emitidas</td><td>${[25,15,28,14,28][m]}</td><td>${[2,4,5,6,3][m]}</td><td><strong>${[27,19,33,20,31][m]}</strong></td></tr>
+    <tr><td>Audiencias realizadas</td><td>${[25,15,27,14,25][m]}</td><td>${[2,3,6,6,3][m]}</td><td><strong>${[27,18,33,20,28][m]}</strong></td></tr>
+    <tr><td>Resoluciones emitidas</td><td>${[12,21,20,13,16][m]}</td><td>${[1,4,6,7,1][m]}</td><td><strong>${D.dRes[m]}</strong></td></tr>
+    <tr><td>LC por renuncia</td><td>${[24,13,8,10,16][m]}</td><td>${[5,0,2,0,1][m]}</td><td><strong>${D.lcRen[m]}</strong></td></tr>
+    <tr><td>LC justa causa</td><td>${[4,1,4,0,4][m]}</td><td>${[0,1,0,0,2][m]}</td><td><strong>${D.lcJus[m]}</strong></td></tr>
+    <tr><td>LC sin justa causa</td><td>${[0,0,6,0,1][m]}</td><td>${[0,0,1,0,1][m]}</td><td><strong>${D.lcSin[m]}</strong></td></tr>
+    <tr><td style="font-weight:700;color:${pend>5?'var(--red)':'var(--green)'}">Casos pendientes</td><td colspan="2">—</td><td><strong style="color:${pend>5?'var(--red)':'var(--green)'}">${pend}</strong></td></tr>`;
+}
+
+function renderBienestar(m,prev){
+  document.getElementById('kpisBien').innerHTML=`
+    <div class="kc g"><div class="kl">Actividades</div><div class="kv">${D.bAct[m]}</div><div class="ks">Plan de bienestar</div>${prev!==null?delta(D.bAct[m],D.bAct[prev]):''}</div>
+    <div class="kc gr"><div class="kl">Entrevistas Psic.</div><div class="kv">${D.bPsi[m]!==null?D.bPsi[m]:'N/D'}</div><div class="ks">${D.bPsi[m]!==null?'Gestora psicosocial':'No reportado este mes'}</div>${prev!==null?delta(D.bPsi[m],D.bPsi[prev]):''}</div>
+    <div class="kc b"><div class="kl">Inversión</div><div class="kv">$${D.bVal[m]}M</div><div class="ks">Recursos ejecutados</div></div>
+    <div class="kc r"><div class="kl">Intervenciones Psicosoc.</div><div class="kv">${[12,10,5,0,0][m]||'—'}</div><div class="ks">Charlas y programas</div></div>`;
+
+  drawBars('svgBien',
+    [{values:D.bAct,
+      color:M.map((_,i)=>i===m?'rgba(184,145,42,0.92)':'rgba(184,145,42,0.30)'),
+      label:'Actividades Bienestar',labelColor:'#8B6914'}],
+    M
+  );
+  drawLine('svgPsico',[{values:D.bPsi,color:'#1A5276',fill:'#1A5276',label:'Entrevistas Psicológicas',labelColor:'#1A5276'}]);
+}
+
+function renderAtenciones(m,prev){
+  document.getElementById('kpisAten').innerHTML=`
+    <div class="kc g"><div class="kl">Total Atendidos</div><div class="kv">${D.aTot[m]}</div>${prev!==null?delta(D.aTot[m],D.aTot[prev]):''}</div>
+    <div class="kc b"><div class="kl">Tesorería</div><div class="kv">${D.aTes[m]}</div><div class="ks">${((D.aTes[m]/D.aTot[m])*100).toFixed(0)}% del tráfico</div></div>
+    <div class="kc gr"><div class="kl">G. Humana</div><div class="kv">${D.aGH[m]}</div><div class="ks">${((D.aGH[m]/D.aTot[m])*100).toFixed(0)}% del tráfico</div></div>
+    <div class="kc r"><div class="kl">Fdón Nérua</div><div class="kv">${D.aFun[m]}</div><div class="ks">Solicitudes</div></div>`;
+
+  const areas=['Tesorería','G. Humana','Fdón Nérua','Financiera','Comercial','Ger. Gral'];
+  const vals=[D.aTes[m],D.aGH[m],D.aFun[m],D.aFin[m],D.aCom[m],D.aGer[m]];
+  const colors=['rgba(184,145,42,.88)','rgba(26,82,118,.82)','rgba(30,122,79,.82)','rgba(100,80,50,.7)','rgba(192,57,43,.7)','rgba(60,120,100,.7)'];
+  drawBars('svgAten',
+    [{values:vals,color:colors,label:'Personas atendidas',labelColor:'#3D3626'}],
+    areas
+  );
+  drawLine('svgAtenT',[{values:D.aTot,color:'#B8912A',fill:'#B8912A',label:'Total Atendidos',labelColor:'#8B6914'}]);
+  drawLine('svgAtenC',[
+    {values:D.aTes,color:'#1A5276',label:'Tesorería',labelColor:'#1A5276'},
+    {values:D.aGH, color:'#B8912A',label:'G. Humana', labelColor:'#8B6914'}
+  ]);
+
+  const exArr=[[747,741,746,763,826],[214,286,346,230,418],[16,24,10,28,26],[9,4,3,4,11],[7,1,3,5,2],[9,22,12,11,5]];
+  const caArr=[[124,86,95,119,98],[4,12,9,8,8],[0,0,2,0,0],[0,0,0,0,0],[0,0,0,0,1],[0,0,0,1,0]];
+  document.getElementById('tblAten').innerHTML=areas.map((a,i)=>{
+    const tot=exArr[i][m]+caArr[i][m];
+    return`<tr><td>${a}</td><td>${exArr[i][m]}</td><td>${caArr[i][m]}</td><td><strong>${tot}</strong></td><td>${((tot/D.aTot[m])*100).toFixed(0)}%</td></tr>`;
+  }).join('');
+}
+
+// Array colors handled natively in drawBars
+
+renderAll();
+</script>
+</body>
+</html>
